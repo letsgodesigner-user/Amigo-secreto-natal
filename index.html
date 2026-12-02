@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amigo Secreto da Família</title>
+<meta name="description" content="Abra o seu link e descubra quem você tirou.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Amigo Secreto da Família">
+<meta property="og:description" content="Abra o seu link e descubra quem você tirou.">
+<meta property="og:url" content="https://letsgodesigner-user.github.io/Amigo-secreto-natal/">
+<meta property="og:image" content="https://letsgodesigner-user.github.io/Amigo-secreto-natal/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: festivo e caloroso, simples para qualquer pessoa da família usar
+   IDEA: etiquetas de presente penduradas num barbante
+   PICTURE: faixa vermelha com etiquetas balançando; a ferramenta logo abaixo
+   COLOUR and TYPE: vermelho natalino, verde pinheiro, dourado; DM Serif Display + Nunito Sans
+   LAYOUT: uma coluna calma, um cartão por etapa, resultado em forma de etiquetas */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#160d0e);--card:light-dark(#fbf1ef,#241619);--ink:light-dark(#2a1416,#f6e9e7);--mut:light-dark(#76575a,#c8abae);--red:#a3202c;--red2:light-dark(#a3202c,#ec6670);--pine:light-dark(#1d5a3c,#66c793);--gold:#e2b24a;--line:light-dark(#ecd5d2,#3d282b);--field:light-dark(#fff,#1b1012)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+.top{background:var(--red);color:#fff;padding:28px max(5vw,16px) 0;position:relative;overflow:hidden}
+.top h1{font-size:clamp(32px,7vw,48px);max-width:760px;margin:0 auto}
+.top p{max-width:760px;margin:8px auto 0;color:#fde3e0}
+.garland{display:block;width:100%;max-width:900px;height:110px;margin:6px auto 0}
+.tag{transform-origin:top center;animation:sw 4s ease-in-out infinite alternate}
+.tag:nth-of-type(2n){animation-delay:-2s}
+@keyframes sw{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.tag{animation:none}}
+main{max-width:760px;margin:0 auto;padding:24px max(4vw,14px) 64px;display:grid;gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px)}
+.card h2{font-size:28px;margin-bottom:4px}
+.hint{color:var(--mut);font-size:14px;margin:0 0 14px}
+.row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 44px;gap:8px;margin-bottom:8px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:130px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button,.btn{font:inherit;font-weight:800;min-height:44px;border-radius:10px;border:0;padding:10px 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap}
+.x{background:transparent;color:var(--mut);border:1px solid var(--line);font-size:20px;padding:0}
+.ghost{background:transparent;color:var(--red2);border:1px dashed var(--red2)}
+.pine{background:var(--pine);color:light-dark(#fff,#0e1f16)}
+.big{background:var(--red);color:#fff;font-size:20px;width:100%;min-height:58px;border-radius:14px;box-shadow:0 6px 0 #6e121b}
+.big:active{transform:translateY(3px);box-shadow:0 3px 0 #6e121b}
+.wa{background:#1f8f4e;color:#fff}
+.soft{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.rulebar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
+.rulebar span{color:var(--mut);font-size:14px}
+.chk{display:flex;gap:10px;align-items:center;margin:10px 0;font-size:15px;cursor:pointer}
+.chk input{width:22px;height:22px;min-height:0;accent-color:var(--pine);flex:none}
+ul.rules{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px}
+ul.rules li{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:6px 6px 6px 12px}
+ul.rules b{color:var(--red2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+label.l{font-size:14px;color:var(--mut);display:block;margin-bottom:4px}
+.err{color:var(--red2);font-weight:700;margin:10px 0 0}
+.warn{background:light-dark(#fff3cf,#3a2e10);border:1px solid var(--gold);border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:15px}
+.tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.gt{position:relative;background:var(--field);border:1px solid var(--line);border-radius:14px 14px 14px 14px;padding:16px 16px 14px 22px}
+.gt::before{content:"";position:absolute;left:8px;top:16px;width:6px;bottom:16px;border-radius:3px;background:var(--gold)}
+.gt.sent{opacity:.7}
+.gt h3{margin:0;font-size:20px;font-family:"DM Serif Display",Georgia,serif;font-weight:400}
+.gt .ph{color:var(--mut);font-size:14px}
+.gt .who{margin:10px 0;padding:8px 10px;border-radius:8px;background:var(--card);font-size:15px}
+.gt .who b{color:var(--red2)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts>*{flex:1 1 auto}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;margin-bottom:14px}
+.foot{color:var(--mut);font-size:13px;text-align:center}
+#reveal{display:none;max-width:520px;margin:0 auto;padding:28px 16px 64px}
+.rv-mode #reveal{display:block}.rv-mode main{display:none}
+[hidden]{display:none!important}.rv-mode .top p{display:none}.rv-mode .top{padding-top:22px}
+.rv{background:var(--field);border:1px solid var(--line);border-radius:22px;padding:28px 24px;text-align:center;box-shadow:0 18px 40px -24px rgba(90,10,20,.5)}
+.rv h2{font-size:clamp(32px,9vw,46px);color:var(--red2);margin:2px 0 10px}
+.rvsm{color:var(--mut);margin:4px 0}
+#rvBtn{margin-top:16px}
+#rvName{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(40px,12vw,60px);line-height:1.05;margin:8px 0;color:var(--pine);animation:pop .6s ease-out}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){#rvName{animation:none}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 44px}.row .tel{grid-column:1/2}.row .x{grid-row:1/3;grid-column:2;height:auto}.rulebar{grid-template-columns:1fr}.rulebar span{text-align:center}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Amigo Secreto da Família</h1>
+  <p>Cadastre todo mundo, diga quem não pode tirar quem, sorteie e mande o resultado de cada um pelo WhatsApp.</p>
+  <svg class="garland" viewBox="0 0 900 110" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+    <path d="M0 10 Q450 60 900 10" fill="none" stroke="#f3c9c4" stroke-width="2"/>
+    <defs>
+      <g id="t"><line x1="0" y1="0" x2="0" y2="18" stroke="#f3c9c4" stroke-width="1.5"/><path d="M-22 30 L-12 18 H12 L22 30 V78 Q22 84 16 84 H-16 Q-22 84 -22 78Z" fill="#fff"/><path d="M-22 30 L-12 18 H12 L22 30 V40 H-22Z" fill="#f4e6e4"/><circle cx="0" cy="27" r="3.5" fill="#a3202c"/><rect x="-12" y="52" width="24" height="3" rx="1.5" fill="#e2b24a"/><rect x="-8" y="60" width="16" height="3" rx="1.5" fill="#1d5a3c"/></g>
+    </defs>
+    <g transform="translate(90,22)"><use class="tag" href="#t"/></g>
+    <g transform="translate(240,36)"><use class="tag" href="#t"/></g>
+    <g transform="translate(390,44)"><use class="tag" href="#t"/></g>
+    <g transform="translate(540,43)"><use class="tag" href="#t"/></g>
+    <g transform="translate(690,34)"><use class="tag" href="#t"/></g>
+    <g transform="translate(830,20)"><use class="tag" href="#t"/></g>
+  </svg>
+</header>
+
+<section id="reveal" aria-live="polite">
+  <div class="rv">
+    <p class="rvsm" id="rvFor">Para</p>
+    <h2 id="rvTo"></h2>
+    <p class="rvsm" id="rvTip">Confira se ninguém está olhando a sua tela.</p>
+    <button class="big" id="rvBtn">Abrir meu amigo secreto</button>
+    <div id="rvOut" hidden>
+      <p class="rvsm">Você tirou</p>
+      <p id="rvName"></p>
+      <p class="rvsm">Guarde segredo e boas compras!</p>
+    </div>
+  </div>
+  <p class="err" id="rvErr"></p>
+</section>
+
+<main>
+  <section class="card" id="sec-pessoas">
+    <h2>Quem participa</h2>
+    <p class="hint">Criança ou idoso sem celular: coloque o WhatsApp de quem vai receber o resultado por ele (a mãe, um filho). O número pode ficar em branco; aí você escolhe o contato na hora de enviar.</p>
+    <div id="people"></div>
+    <div class="acts" style="margin-top:6px">
+      <button class="ghost" id="add">+ Adicionar pessoa</button>
+      <button class="soft" id="clear">Começar lista do zero</button>
+    </div>
+    <p class="hint" id="sampleNote" style="margin:10px 0 0">Nomes de exemplo. Troque pelos da sua família.</p>
+  </section>
+
+  <section class="card">
+    <h2>Quem não pode tirar quem</h2>
+    <p class="hint">Exemplo: Helena não pode tirar a mãe, porque é a mãe quem vai comprar o presente dela. Ninguém tira a si mesmo, isso já é automático.</p>
+    <div class="rulebar">
+      <select id="ra" aria-label="Pessoa"></select>
+      <span>não pode tirar</span>
+      <select id="rb" aria-label="Pessoa que não pode ser tirada"></select>
+    </div>
+    <label class="chk"><input type="checkbox" id="both"> Vale nos dois sentidos (um não tira o outro)</label>
+    <button class="pine" id="addRule">Adicionar restrição</button>
+    <ul class="rules" id="rules"></ul>
+    <label class="chk" style="margin-top:16px"><input type="checkbox" id="noMutual"> Evitar que duas pessoas se tirem mutuamente (A tira B e B tira A)</label>
+  </section>
+
+  <section class="card">
+    <h2>Mensagem do WhatsApp</h2>
+    <label class="chk"><input type="checkbox" id="secret"> <span><b>Modo segredo: eu também participo.</b> A mensagem leva um link; só quem abre vê o nome sorteado.</span></label>
+    <p class="hint" id="tplHint"></p>
+    <div class="two">
+      <div><label class="l" for="date">Dia da troca</label><input id="date" placeholder="25/12, na casa da vó"></div>
+      <div><label class="l" for="value">Valor sugerido</label><input id="value" placeholder="R$ 100"></div>
+    </div>
+    <label class="l" for="tpl">Texto</label>
+    <textarea id="tpl"></textarea>
+  </section>
+
+  <section class="card" id="sec-res">
+    <h2>Sorteio</h2>
+    <p class="hint">O resultado fica escondido. Toque em "Enviar no WhatsApp" e a conversa abre com a mensagem pronta; é só apertar enviar.</p>
+    <div id="result"></div>
+    <button class="big" id="draw">Sortear</button>
+    <p class="err" id="err" role="alert"></p>
+  </section>
+
+  <p class="foot">Os dados ficam só neste aparelho e navegador.</p>
+</main>
+
+<script>
+{
+const KEY='amigoSecretoFamilia.v1';
+const DEF_TPL='Oi, {nome}! O sorteio do amigo secreto da família foi feito.\n\nVocê tirou: *{amigo}*\n\nTroca de presentes: {data}\nValor sugerido: {valor}\n\nGuarde segredo!';
+const DEF_TPL_SECRET='Oi, {nome}! O sorteio do amigo secreto da família foi feito.\n\nAbra este link para descobrir quem você tirou (abra quando estiver sozinho):\n{link}\n\nTroca de presentes: {data}\nValor sugerido: {valor}\n\nGuarde segredo!';
+const ART_URL=location.origin+location.pathname.replace(/index\.html$/,'');
+const XK='natal-em-familia';
+function enc(o){const b=new TextEncoder().encode(JSON.stringify(o));return 's-'+Array.from(b,(x,i)=>(x^XK.charCodeAt(i%XK.length)).toString(16).padStart(2,'0')).join('')}
+function dec(h){try{const hex=h.replace(/^#?s-/,'');if(!/^([0-9a-f]{2})+$/.test(hex))return null;const b=new Uint8Array(hex.match(/../g).map((x,i)=>parseInt(x,16)^XK.charCodeAt(i%XK.length)));const o=JSON.parse(new TextDecoder().decode(b));return o&&o.n&&o.a?o:null}catch(e){return null}}
+const slug=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,24)||'p';
+const keyFor=sl=>{const k=sl+XK;return i=>k.charCodeAt(i%k.length)};
+const ck=b=>{let c=7;b.forEach(x=>c=(c*31+x)%251);return c};
+function enc2(giver,amigo){const sl=slug(giver),k=keyFor(sl);const b=[...new TextEncoder().encode(amigo)];b.push(ck(b));
+  let h='01';b.forEach((x,i)=>h+=((x^k(i))&255).toString(16).padStart(2,'0'));return sl+'-'+BigInt('0x'+h).toString(36)}
+function dec2(hash){const m=hash.replace(/^#/,'').match(/^([a-z0-9-]+)-([0-9a-z]+)$/);if(!m)return null;
+  try{const k=keyFor(m[1]);let n=0n;for(const ch of m[2])n=n*36n+BigInt(parseInt(ch,36));let h=n.toString(16);if(h.length%2)h='0'+h;
+  if(!h.startsWith('01'))return null;const b=(h.slice(2).match(/../g)||[]).map((x,i)=>parseInt(x,16)^k(i));const c=b.pop();
+  if(!b.length||c!==ck(b))return null;return new TextDecoder('utf-8',{fatal:true}).decode(new Uint8Array(b))}catch(e){return null}}
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+function sample(){
+  const n=['Helena','Carla','Vó Teresa','Vô Antônio','Marcos','Júlia','Rafael','Bia'].map(name=>({id:uid(),name,phone:''}));
+  return {people:n,rules:[{a:n[0].id,b:n[1].id},{a:n[7].id,b:n[4].id}],noMutual:false,date:'',value:'',tpl:DEF_TPL,result:null,sample:true};
+}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!Array.isArray(S.people))S=sample();
+if(S.secret===undefined)S.secret=true;
+if(!S.tplSecret)S.tplSecret=DEF_TPL_SECRET;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const byId=id=>S.people.find(p=>p.id===id);
+const nm=id=>byId(id)?.name.trim()||'(sem nome)';
+
+function sig(){return JSON.stringify([S.people.map(p=>p.id+':'+p.name.trim()).sort(),S.rules.map(r=>r.a+'>'+r.b).sort(),S.noMutual])}
+
+function renderPeople(){
+  $('people').innerHTML=S.people.map(p=>`<div class="row" data-id="${p.id}">
+    <input class="nm" value="${esc(p.name)}" placeholder="Nome" aria-label="Nome">
+    <input class="tel" value="${esc(p.phone)}" placeholder="WhatsApp com DDD" inputmode="tel" aria-label="WhatsApp de ${esc(p.name)}">
+    <button class="x" aria-label="Remover ${esc(p.name)}">×</button></div>`).join('');
+  $('sampleNote').hidden=!S.sample;
+}
+function renderSelects(){
+  const opts=S.people.filter(p=>p.name.trim()).map(p=>`<option value="${p.id}">${esc(p.name.trim())}</option>`).join('');
+  for(const id of ['ra','rb']){const v=$(id).value;$(id).innerHTML=opts;if(byId(v))$(id).value=v}
+  if($('ra').value===$('rb').value&&$('rb').options.length>1)$('rb').selectedIndex=($('ra').selectedIndex+1)%$('rb').options.length;
+}
+function renderRules(){
+  $('rules').innerHTML=S.rules.length?S.rules.map((r,i)=>`<li><span><b>${esc(nm(r.a))}</b> não pode tirar <b>${esc(nm(r.b))}</b></span><button class="x" data-i="${i}" aria-label="Remover restrição">×</button></li>`).join(''):'<li style="justify-content:center;color:var(--mut)">Nenhuma restrição ainda.</li>';
+}
+function phoneLink(phone,text){
+  let d=String(phone||'').replace(/\D/g,'');
+  if(d.length===10||d.length===11)d='55'+d;
+  return 'https://wa.me/'+d+'?text='+encodeURIComponent(text);
+}
+const tplKey=()=>S.secret?'tplSecret':'tpl';
+function message(giver,recv){
+  let t=S.secret?(S.tplSecret||DEF_TPL_SECRET):(S.tpl||DEF_TPL);
+  if(S.secret){const link=ART_URL+'#'+enc2(nm(giver),nm(recv));t=t.includes('{link}')?t.replaceAll('{link}',link):t+'\n\n'+link;t=t.replaceAll('{amigo}','(veja no link)')}
+  if(!S.date.trim())t=t.split('\n').filter(l=>!l.includes('{data}')).join('\n');
+  if(!S.value.trim())t=t.split('\n').filter(l=>!l.includes('{valor}')).join('\n');
+  return t.replaceAll('{nome}',nm(giver)).replaceAll('{amigo}',nm(recv)).replaceAll('{data}',S.date.trim()).replaceAll('{valor}',S.value.trim()).replace(/\n{3,}/g,'\n\n');
+}
+function renderResult(){
+  const R=S.result;
+  if(!R){$('result').innerHTML='';$('draw').textContent='Sortear';return}
+  $('draw').textContent='Refazer sorteio';
+  const stale=R.sig!==sig();
+  const when=new Date(R.at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+  const sent=Object.values(R.sent||{}).filter(Boolean).length;
+  $('result').innerHTML=(stale?'<p class="warn">A lista ou as restrições mudaram depois deste sorteio. Se ainda não enviou, sorteie de novo.</p>':'')+
+  `<div class="meta"><span>Sorteio de ${esc(when)}</span><span><b>${sent}</b> de ${R.order.length} enviados</span></div><div class="tags">`+
+  R.order.map(g=>{const p=byId(g);if(!p)return'';const r=R.map[g];const open=R.show===g;const done=R.sent?.[g];
+    return `<div class="gt${done?' sent':''}" data-g="${g}"><h3>${esc(p.name.trim())}</h3>
+    <div class="ph">${p.phone.trim()?esc(p.phone):'Sem número: você escolhe o contato no WhatsApp'}</div>
+    <div class="who">${S.secret?'Resultado secreto, vai dentro do link':'Tirou: '+(open?`<b>${esc(nm(r))}</b>`:'<span style="letter-spacing:2px">• • • • •</span>')}</div>
+    <div class="acts"><a class="btn wa" href="${esc(phoneLink(p.phone,message(g,r)))}" target="_blank" rel="noopener" data-send="${g}">Enviar no WhatsApp</a>
+    <button class="soft" data-copy="${g}">Copiar mensagem</button>${S.secret?'':`<button class="soft" data-show="${g}">${open?'Esconder':'Ver'}</button>`}</div>
+    <label class="chk"><input type="checkbox" data-done="${g}"${done?' checked':''}> Já enviei</label></div>`}).join('')+'</div>';
+}
+function renderTpl(){$('secret').checked=S.secret;$('tpl').value=S[tplKey()];
+  $('tplHint').textContent=S.secret?'Use {nome} para quem recebe e {link} para o link do resultado. As linhas de data e valor somem se ficarem em branco.':'Use {nome} para quem recebe e {amigo} para quem a pessoa tirou. As linhas de data e valor somem se ficarem em branco.'}
+function renderAll(){renderPeople();renderSelects();renderRules();renderResult();renderTpl();
+  $('noMutual').checked=S.noMutual;$('date').value=S.date;$('value').value=S.value}
+function route(){const h=location.hash||'';
+  if(h.length<2){document.body.classList.remove('rv-mode');return}
+  document.body.classList.add('rv-mode');
+  const old=h.startsWith('#s-')?dec(h):null;const amigo=old?old.a:dec2(h);
+  $('rvOut').hidden=true;$('rvBtn').hidden=false;$('rvErr').textContent='';$('rvFor').hidden=!old;
+  if(!amigo){$('rvTo').textContent='Ops';$('rvTip').textContent='Este link parece incompleto. Peça para enviarem de novo.';$('rvBtn').hidden=true;return}
+  $('rvTo').textContent=old?old.n:'Seu amigo secreto';$('rvTip').textContent='Confira se ninguém está olhando a sua tela.';$('rvName').textContent=amigo}
+$('rvBtn').onclick=()=>{$('rvBtn').hidden=true;$('rvTip').textContent='';$('rvOut').hidden=false};
+window.addEventListener('hashchange',route);
+$('secret').onchange=e=>{S.secret=e.target.checked;save();renderTpl();renderResult()};
+
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function solve(ids,ban,noMutual){
+  const ok=(g,r,m)=>!ban.get(g).has(r)&&!(noMutual&&ids.length>2&&m[r]===g);
+  for(let t=0;t<20000;t++){const perm=shuffle(ids.slice()),m={};let good=true;
+    for(let i=0;i<ids.length;i++){m[ids[i]]=perm[i]}
+    for(const g of ids){if(!ok(g,m[g],m)){good=false;break}}
+    if(good)return m}
+  const givers=shuffle(ids.slice()).sort((x,y)=>ban.get(y).size-ban.get(x).size);
+  const used=new Set(),m={};let steps=0;
+  const go=i=>{if(i===givers.length)return true;if(++steps>300000)return false;const g=givers[i];
+    for(const r of shuffle(ids.slice())){if(used.has(r)||!ok(g,r,m))continue;used.add(r);m[g]=r;if(go(i+1))return true;used.delete(r);delete m[g]}
+    return false};
+  return go(0)?m:null;
+}
+let confirmRedo=false;
+function doDraw(){
+  $('err').textContent='';
+  const ps=S.people.filter(p=>p.name.trim());
+  if(ps.length<3){$('err').textContent='Coloque pelo menos 3 pessoas com nome.';return}
+  const names=ps.map(p=>p.name.trim().toLowerCase());
+  const dup=names.find((n,i)=>names.indexOf(n)!==i);
+  if(dup){$('err').textContent='Há dois participantes com o mesmo nome ('+dup+'). Diferencie, por exemplo "Ana (tia)".';return}
+  if(S.result&&!confirmRedo){confirmRedo=true;$('draw').textContent='Tem certeza? Toque de novo para refazer';return}
+  confirmRedo=false;
+  const ids=ps.map(p=>p.id);
+  const ban=new Map(ids.map(i=>[i,new Set([i])]));
+  S.rules.forEach(r=>{if(ban.has(r.a)&&ban.has(r.b))ban.get(r.a).add(r.b)});
+  const m=solve(ids,ban,S.noMutual);
+  if(!m){$('err').textContent='Com essas restrições não existe sorteio possível. Remova alguma restrição'+(S.noMutual?' ou desmarque "evitar que se tirem mutuamente"':'')+'.';renderResult();return}
+  S.result={map:m,order:ids,at:Date.now(),sig:sig(),sent:{},show:null};
+  save();renderResult();$('sec-res').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+$('people').addEventListener('input',e=>{const row=e.target.closest('.row');const p=row&&byId(row.dataset.id);if(!p)return;
+  if(e.target.classList.contains('nm')){p.name=e.target.value;renderSelects();renderRules()}else p.phone=e.target.value;
+  S.sample=false;$('sampleNote').hidden=true;save();if(S.result)renderResult()});
+$('people').addEventListener('click',e=>{if(!e.target.classList.contains('x'))return;const id=e.target.closest('.row').dataset.id;
+  S.people=S.people.filter(p=>p.id!==id);S.rules=S.rules.filter(r=>r.a!==id&&r.b!==id);save();renderAll()});
+$('add').onclick=()=>{S.people.push({id:uid(),name:'',phone:''});save();renderPeople();const ins=$('people').querySelectorAll('.nm');ins[ins.length-1].focus()};
+let confirmClear=false;
+$('clear').onclick=()=>{if(!confirmClear){confirmClear=true;$('clear').textContent='Toque de novo para apagar tudo';setTimeout(()=>{confirmClear=false;$('clear').textContent='Começar lista do zero'},4000);return}
+  confirmClear=false;S={people:[{id:uid(),name:'',phone:''},{id:uid(),name:'',phone:''},{id:uid(),name:'',phone:''}],rules:[],noMutual:S.noMutual,date:S.date,value:S.value,tpl:S.tpl,tplSecret:S.tplSecret,secret:S.secret,result:null,sample:false};
+  $('clear').textContent='Começar lista do zero';save();renderAll()};
+$('addRule').onclick=()=>{const a=$('ra').value,b=$('rb').value;$('err').textContent='';
+  if(!a||!b||a===b)return;
+  const add=(x,y)=>{if(!S.rules.some(r=>r.a===x&&r.b===y))S.rules.push({a:x,b:y})};
+  add(a,b);if($('both').checked)add(b,a);save();renderRules();renderResult()};
+$('rules').addEventListener('click',e=>{const i=e.target.dataset.i;if(i==null)return;S.rules.splice(+i,1);save();renderRules();renderResult()});
+$('noMutual').onchange=e=>{S.noMutual=e.target.checked;save();renderResult()};
+for(const k of ['date','value'])$(k).addEventListener('input',e=>{S[k]=e.target.value;save();if(S.result)renderResult()});
+$('tpl').addEventListener('input',e=>{S[tplKey()]=e.target.value;save();if(S.result)renderResult()});
+$('draw').onclick=doDraw;
+$('result').addEventListener('click',async e=>{const t=e.target,R=S.result;if(!R)return;
+  if(t.dataset.show){R.show=R.show===t.dataset.show?null:t.dataset.show;save();renderResult()}
+  else if(t.dataset.copy){const g=t.dataset.copy;try{await navigator.clipboard.writeText(message(g,R.map[g]));t.textContent='Copiado!'}catch(err){t.textContent='Não deu para copiar'}setTimeout(()=>{t.textContent='Copiar mensagem'},1800)}
+  else if(t.dataset.send){R.sent=R.sent||{};R.sent[t.dataset.send]=true;save();setTimeout(renderResult,300)}});
+$('result').addEventListener('change',e=>{const g=e.target.dataset.done;if(!g||!S.result)return;S.result.sent[g]=e.target.checked;save();renderResult()});
+renderAll();route();
+}
+</script>
+</body>
+</html>
